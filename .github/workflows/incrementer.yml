@@ -63,6 +63,7 @@ defaults:
 jobs:
 
   increment:
+    if: ${{ !(github.event_name == 'push' && github.event.created) }}
     runs-on: self-hosted
     timeout-minutes: 5
     permissions:
@@ -89,6 +90,7 @@ jobs:
         uses: Mimis-Gildi/fluffle/.github/actions/increment-find-type@main
         with:
           force-action: ${{ inputs.force-action }}
+          gh-token: ${{ secrets.CI_PAT || secrets.CI_PAT_IN || github.token }}
 
       - name: Calculate and apply version
         id: version
