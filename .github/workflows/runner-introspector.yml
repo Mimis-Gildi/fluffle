@@ -30,7 +30,7 @@ env:
   SDKMAN_NATIVE: '0.7.34'
 
   # Java
-  JAVA_MAJOR: '21'
+  JAVA_MAJOR: '25'
   JAVA_VENDOR: 'tem'
 
   # Conda
