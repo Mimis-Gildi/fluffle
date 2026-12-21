@@ -81,6 +81,27 @@
       ],
       enabled: false,
     },
+    {
+      description: 'Qodana linter image must match the qodana-action CLI release (YYYY.N); move them together',
+      matchPackageNames: [
+        'JetBrains/qodana-action',
+        'jetbrains/qodana-jvm-community',
+      ],
+      groupName: 'Qodana',
+    },
+  ],
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'Qodana linter image in qodana.yaml',
+      managerFilePatterns: [
+        '/(^|/)qodana\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'image:\\s*(?<depName>jetbrains/qodana-[a-z-]+):(?<currentValue>\\d{4}\\.\\d+)',
+      ],
+      datasourceTemplate: 'docker',
+    },
   ],
   dependencyDashboard: {
     enabled: true,
