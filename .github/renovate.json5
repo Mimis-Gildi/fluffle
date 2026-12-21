@@ -19,9 +19,11 @@
   packageRules: [
     {
       description: 'Pin @actions/stale to v8.0.0',
-      matchPackageNames: ['actions/stale'],
+      matchPackageNames: [
+        'actions/stale',
+      ],
       rangeStrategy: 'pin',
-      allowedVersions: '8.0.0'
+      allowedVersions: '8.0.0',
     },
     {
       description: 'Aggressive grouping for Gradle root project',
@@ -67,16 +69,22 @@
     },
     {
       description: 'Pin actions/checkout below v6 — v6 includeIf.gitdir auth breaks on symlinked _work (gen-1 runners); see actions/checkout#2321',
-      matchPackageNames: ['actions/checkout'],
+      matchPackageNames: [
+        'actions/checkout',
+      ],
       allowedVersions: '<6',
     },
     {
       description: 'Ruby is locked to the runner canary RUBY_VERSION; never update',
-      matchDepNames: ['ruby'],
+      matchDepNames: [
+        'ruby',
+      ],
       enabled: false,
     },
   ],
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    enabled: true,
+  },
   prHourlyLimit: 5,
   prConcurrentLimit: 10,
 }
