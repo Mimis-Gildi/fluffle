@@ -70,6 +70,11 @@
       matchPackageNames: ['actions/checkout'],
       allowedVersions: '<6',
     },
+    {
+      description: 'Ruby is locked to the runner canary RUBY_VERSION; never update',
+      matchDepNames: ['ruby'],
+      enabled: false,
+    },
   ],
   dependencyDashboard: true,
   prHourlyLimit: 5,
